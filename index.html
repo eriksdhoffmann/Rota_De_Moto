@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Rota de Moto — Mapa 3D Serra do Corvo Branco (SC)</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Merriweather:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/rota-moto.css" />
+</head>
+<body class="geo-body">
+
+  <!-- Palco 3D (three.js) -->
+  <div id="geoStage" class="geo-stage">
+    <canvas id="geoCanvas" aria-label="Mapa 3D interativo da Rota Serra do Corvo Branco em Santa Catarina"></canvas>
+  </div>
+
+  <!-- Rótulos dos 4 pontos da rota (projetados do 3D para a tela) -->
+  <div id="geoLabels" class="geo-labels" aria-live="polite"></div>
+
+  <!-- Cabeçalho -->
+  <header class="geo-header">
+    <div class="geo-brand">
+      <div class="geo-brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="5.5" cy="17.5" r="3.5" />
+          <circle cx="18.5" cy="17.5" r="3.5" />
+          <path d="M5.5 17.5L9 10h5l2.5 3.5h2" />
+          <path d="M12 10l-1.5-3.5H8" />
+        </svg>
+      </div>
+      <div>
+        <span id="geoHeaderKicker" class="geo-kicker">Rota de Moto · SC-370 / SC-110</span>
+        <h1 id="geoHeaderTitle">Serra do Corvo Branco (Subida)</h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- Legenda da Rota (4 pontos em ordem de subida) -->
+  <aside id="geoLegendBox" class="geo-legend" aria-label="Pontos da Rota Serra do Corvo Branco">
+    <div class="geo-legend-top">
+      <h2 id="geoLegendTitle">Rota SC-370 · 4 Pontos (60,8 km)</h2>
+      <button type="button" id="btnGeoLegendToggle" class="geo-legend-min" title="Recolher ou expandir roteiro">▾</button>
+    </div>
+    <p id="geoLegendDesc" class="geo-legend-desc">Percurso inverso (subida): de Grão-Pará ao Mirante de Urubici.</p>
+    <ul id="geoLegendList"></ul>
+    <div id="geoLegendActions" class="geo-legend-actions">
+      <button type="button" id="btnLegendFocusRoute" class="geo-cta-route">🏔️ Focar na Rota (Serra do Corvo Branco)</button>
+    </div>
+  </aside>
+
+  <!-- Card de informações do ponto selecionado -->
+  <section id="geoInfoCard" class="geo-card" aria-live="polite" hidden></section>
+
+  <!-- Barra de ferramentas -->
+  <nav class="geo-toolbar" aria-label="Controles do mapa">
+    <button type="button" id="btnFocusRoute" class="geo-btn-route" title="Aproximar na Rota da Serra do Corvo Branco">🏔️ <span>Focar Rota</span></button>
+    <button type="button" id="btnPlayTour" title="Percorrer os 4 pontos da subida em sequência">▶ <span>Percorrer Subida</span></button>
+    <button type="button" id="btnGeoOverview" title="Visão geral de Santa Catarina">
+      <img class="geo-sc-icon" src="assets/img/sc-3d-icon.png" alt="" aria-hidden="true" /> <span>Visão SC</span>
+    </button>
+    <button type="button" id="btnGeoRotate" title="Giro automático">↻ <span>Girar</span></button>
+    <button type="button" id="btnGeoFullscreen" title="Tela cheia">⛶</button>
+  </nav>
+
+  <div id="geoHint" class="geo-hint">Clique em um dos 4 pontos · Arraste para girar · Role para aproximar</div>
+  <div id="geoHoverPill" class="geo-hover-pill" hidden></div>
+  <div id="geoToast" class="geo-toast" role="status"></div>
+
+  <!-- Carregamento -->
+  <div id="geoLoading" class="geo-loading">
+    <div class="geo-spinner"></div>
+    <p>Carregando mapa 3D (.glb) e rota da Serra do Corvo Branco…</p>
+  </div>
+
+  <footer id="geoCredits" class="geo-credits">
+    Modelo 3D base: <a href="https://3dmap.app/geoheritage/ra/index.php?id=sc" target="_blank" rel="noopener">3dmap.app · Geoheritage</a>
+    · Traçado SHP: <a href="https://estradeiros.com/rotas/serra-do-corvo-branco" target="_blank" rel="noopener">SC-370 / Estradeiros (OSM)</a>
+  </footer>
+
+  <!-- Bibliotecas locais (three.js r147, funciona via file://) -->
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/vendor/OrbitControls.js"></script>
+  <script src="js/vendor/GLTFLoader.js"></script>
+  <!-- Dados da Rota e SHP -->
+  <script src="js/rota-corvo-branco.js"></script>
+  <!-- Aplicação -->
+  <script src="js/rota-moto.js"></script>
+</body>
+</html>
