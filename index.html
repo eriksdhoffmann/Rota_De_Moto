@@ -75,6 +75,31 @@
     <p>Carregando mapa 3D (.glb) e rota da Serra do Corvo Branco…</p>
   </div>
 
+  <!-- Overlay 360° (Panorama Esférico WebGL / Google Street View) -->
+  <div id="tour360Overlay" class="tour360-overlay" aria-hidden="true">
+    <div class="tour360-topbar">
+      <div class="tour360-title-wrap">
+        <span class="tour360-badge">360°</span>
+        <div>
+          <strong id="tour360Title">Foto 360°</strong>
+          <small id="tour360Subtitle">Arraste para olhar ao redor · Role para zoom</small>
+        </div>
+      </div>
+      <div class="tour360-actions">
+        <button type="button" id="btn360AutoRotate" class="tour360-btn" title="Giro automático 360°" hidden>↻ <span>Girar</span></button>
+        <a id="btn360OpenMaps" class="tour360-btn tour360-btn-link" href="#" target="_blank" rel="noopener">📍 <span>Abrir no Google Maps</span></a>
+        <button type="button" id="btnBackToMap" class="tour360-back">← Voltar ao mapa 3D</button>
+      </div>
+    </div>
+    <div id="tour360Stage" class="tour360-stage">
+      <canvas id="tour360Canvas" aria-label="Visualizador panorâmico 360 graus"></canvas>
+    </div>
+    <div id="tour360Loading" class="tour360-loading">
+      <div class="geo-spinner light"></div>
+      <p id="tour360LoadingText">Carregando panorama 360°…</p>
+    </div>
+  </div>
+
   <footer id="geoCredits" class="geo-credits">
     Modelo 3D base: <a href="https://3dmap.app/geoheritage/ra/index.php?id=sc" target="_blank" rel="noopener">3dmap.app · Geoheritage</a>
     · Traçado SHP: <a href="https://estradeiros.com/rotas/serra-do-corvo-branco" target="_blank" rel="noopener">SC-370 / Estradeiros (OSM)</a>

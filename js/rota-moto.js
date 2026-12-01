@@ -316,6 +316,7 @@
           '<span class="geo-step-name">' + pt.shortName + "</span>" +
           '<span class="geo-step-meta">' + pt.municipio + " · " + pt.altM + " m</span>" +
         "</span>" +
+        (pt.pano360 ? '<span class="geo-legend-360">360°</span>' : "") +
         '<span class="geo-step-km">' + Number(pt.km).toFixed(1).replace(".", ",") + " km</span>";
       btn.addEventListener("mouseenter", () => setHover(pt.id));
       btn.addEventListener("mouseleave", () => setHover(null));
@@ -335,7 +336,9 @@
       el.style.setProperty("--stem-h", (STEM_HEIGHTS[pt.id] || 14) + "px");
       el.title = pt.order + ". " + pt.name + " (" + Number(pt.km).toFixed(1).replace(".", ",") + " km)";
       el.innerHTML =
-        '<span class="txt"><span class="num">' + pt.order + '</span><span class="lbl-name">' + pt.shortName + "</span></span>" +
+        '<span class="txt"><span class="num">' + pt.order + '</span><span class="lbl-name">' + pt.shortName + "</span>" +
+        (pt.pano360 ? '<span class="lbl-360">360°</span>' : "") +
+        "</span>" +
         '<span class="stem"></span><span class="dot"></span>';
       el.addEventListener("mouseenter", () => setHover(pt.id));
       el.addEventListener("mouseleave", () => setHover(null));
@@ -497,6 +500,7 @@
         '<div class="geo-b-stat"><div class="geo-b-stat-k">Altitude</div><div class="geo-b-stat-v">' + pt.altM + " m</div></div>" +
         '<div class="geo-b-stat"><div class="geo-b-stat-k">Via</div><div class="geo-b-stat-v">' + pt.roadRef.split(" ")[0] + "</div></div>" +
       "</div>" +
+      (pt.pano360 ? '<button type="button" class="geo-cta-360" data-open-360>🌐 Abrir Foto 360° · ' + pt.shortName + "</button>" : "") +
       '<a class="geo-maps-link" href="' + pt.googleMapsUrl + '" target="_blank" rel="noopener">📍 Abrir ponto no Google Maps</a>' +
       '<div class="geo-card-nav">' +
         '<button type="button" class="geo-mini-btn" data-prev>‹ ' + prevPt.shortName + "</button>" +
@@ -515,6 +519,8 @@
       hideCard();
       focusRoute();
     });
+    const btn360 = card.querySelector("[data-open-360]");
+    if (btn360) btn360.addEventListener("click", () => open360(pt));
     card.querySelector("[data-prev]").addEventListener("click", () => selectPoint(prevPt.id));
     card.querySelector("[data-next]").addEventListener("click", () => selectPoint(nextPt.id));
 
@@ -673,13 +679,219 @@
 
   window.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
-    if (state.selectedId) {
+    if (tourState.isOpen) {
+      close360();
+    } else if (state.selectedId) {
       state.selectedId = null;
       refreshClasses();
       hideCard();
     } else {
       goOverview();
     }
+  });
+
+  // --------------------------------------------------------------------------
+  // Visualizador 360° (Panorama Esférico WebGL + Google Street View Embed)
+  // --------------------------------------------------------------------------
+  const tourOverlay = $("tour360Overlay");
+  const tourStage = $("tour360Stage");
+  const tourCanvas = $("tour360Canvas");
+  const tourLoading = $("tour360Loading");
+  const tourLoadingText = $("tour360LoadingText");
+  const tourTitleEl = $("tour360Title");
+  const tourSubtitleEl = $("tour360Subtitle");
+  const btn360AutoRotate = $("btn360AutoRotate");
+  const btn360OpenMaps = $("btn360OpenMaps");
+  const btnBackToMap = $("btnBackToMap");
+
+  const tourState = {
+    isOpen: false,
+    mode: null,
+    renderer: null,
+    scene: null,
+    camera: null,
+    sphereMesh: null,
+    tex: null,
+    iframe: null,
+    lon: 0,
+    lat: 0,
+    fov: 75,
+    autoRotate: false,
+    dragging: false,
+    downX: 0,
+    downY: 0,
+    downLon: 0,
+    downLat: 0,
+    rafId: 0,
+  };
+
+  function initTourWebGL() {
+    if (tourState.renderer) return;
+    const r = new THREE.WebGLRenderer({ canvas: tourCanvas, antialias: true, powerPreference: "high-performance" });
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    r.outputEncoding = THREE.sRGBEncoding;
+    const s = new THREE.Scene();
+    const c = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 100);
+    const geom = new THREE.SphereGeometry(20, 64, 32);
+    geom.scale(-1, 1, 1);
+    const mat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const mesh = new THREE.Mesh(geom, mat);
+    s.add(mesh);
+
+    tourState.renderer = r;
+    tourState.scene = s;
+    tourState.camera = c;
+    tourState.sphereMesh = mesh;
+
+    tourCanvas.addEventListener("pointerdown", (e) => {
+      tourState.dragging = true;
+      tourState.downX = e.clientX;
+      tourState.downY = e.clientY;
+      tourState.downLon = tourState.lon;
+      tourState.downLat = tourState.lat;
+      tourCanvas.setPointerCapture(e.pointerId);
+    });
+    tourCanvas.addEventListener("pointermove", (e) => {
+      if (!tourState.dragging) return;
+      const scale = tourState.fov / 75 * 0.18;
+      tourState.lon = (tourState.downX - e.clientX) * scale + tourState.downLon;
+      tourState.lat = THREE.MathUtils.clamp((e.clientY - tourState.downY) * scale + tourState.downLat, -85, 85);
+    });
+    const endDrag = () => { tourState.dragging = false; };
+    tourCanvas.addEventListener("pointerup", endDrag);
+    tourCanvas.addEventListener("pointercancel", endDrag);
+    tourCanvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      tourState.fov = THREE.MathUtils.clamp(tourState.fov + e.deltaY * 0.04, 35, 105);
+      tourState.camera.fov = tourState.fov;
+      tourState.camera.updateProjectionMatrix();
+    }, { passive: false });
+  }
+
+  function renderTourLoop() {
+    if (!tourState.isOpen || tourState.mode !== "equirect") {
+      tourState.rafId = 0;
+      return;
+    }
+    if (tourState.autoRotate && !tourState.dragging) {
+      tourState.lon += 0.08;
+    }
+    const phi = THREE.MathUtils.degToRad(90 - tourState.lat);
+    const theta = THREE.MathUtils.degToRad(tourState.lon);
+    const tx = 10 * Math.sin(phi) * Math.cos(theta);
+    const ty = 10 * Math.cos(phi);
+    const tz = 10 * Math.sin(phi) * Math.sin(theta);
+    tourState.camera.lookAt(tx, ty, tz);
+    tourState.renderer.render(tourState.scene, tourState.camera);
+    tourState.rafId = requestAnimationFrame(renderTourLoop);
+  }
+
+  function clearTourIframe() {
+    if (tourState.iframe) {
+      tourState.iframe.src = "about:blank";
+      tourState.iframe.remove();
+      tourState.iframe = null;
+    }
+  }
+
+  function open360(pt) {
+    if (!pt || !pt.pano360) return;
+    const p = pt.pano360;
+    cancelSequence();
+    controls.autoRotate = false;
+    $("btnGeoRotate").classList.remove("is-on");
+
+    tourTitleEl.textContent = p.label || pt.name;
+    tourSubtitleEl.textContent = pt.municipio + " · " + pt.altM + " m · Arraste para girar 360°";
+    btn360OpenMaps.href = p.mapsUrl || pt.googleMapsUrl;
+    tourLoadingText.textContent = "Carregando 360° de " + pt.shortName + "…";
+    tourLoading.classList.remove("is-hidden");
+
+    tourOverlay.classList.add("is-open");
+    tourOverlay.setAttribute("aria-hidden", "false");
+    tourState.isOpen = true;
+
+    clearTourIframe();
+
+    if (p.type === "svembed") {
+      tourState.mode = "svembed";
+      tourCanvas.style.display = "none";
+      btn360AutoRotate.hidden = true;
+      const ifr = document.createElement("iframe");
+      ifr.title = p.label || pt.name;
+      ifr.allow = "fullscreen; gyroscope; accelerometer; xr-spatial-tracking";
+      ifr.setAttribute("allowfullscreen", "");
+      ifr.addEventListener("load", () => tourLoading.classList.add("is-hidden"));
+      ifr.src = p.embedUrl;
+      tourStage.appendChild(ifr);
+      tourState.iframe = ifr;
+      return;
+    }
+
+    // Modo panorama equiretangular 2:1 em WebGL
+    tourState.mode = "equirect";
+    tourCanvas.style.display = "block";
+    btn360AutoRotate.hidden = false;
+    tourState.autoRotate = false;
+    btn360AutoRotate.classList.remove("is-on");
+
+    initTourWebGL();
+    tourState.renderer.setSize(window.innerWidth, window.innerHeight, false);
+    tourState.camera.aspect = window.innerWidth / window.innerHeight;
+    tourState.fov = 75;
+    tourState.camera.fov = 75;
+    tourState.camera.updateProjectionMatrix();
+
+    // Converte yaw (0=Norte/centro da equiretangular) para coordenadas da esfera
+    tourState.lon = (p.initialYaw !== undefined ? p.initialYaw : 0) - 90;
+    tourState.lat = p.initialPitch !== undefined ? p.initialPitch : 0;
+
+    const loadTex = (url, fallback) => {
+      const texLoader = new THREE.TextureLoader();
+      texLoader.setCrossOrigin("anonymous");
+      texLoader.load(
+        url,
+        (tex) => {
+          tex.encoding = THREE.sRGBEncoding;
+          tex.minFilter = THREE.LinearFilter;
+          tex.magFilter = THREE.LinearFilter;
+          if (tourState.tex) tourState.tex.dispose();
+          tourState.tex = tex;
+          tourState.sphereMesh.material.map = tex;
+          tourState.sphereMesh.material.needsUpdate = true;
+          tourLoading.classList.add("is-hidden");
+        },
+        undefined,
+        () => {
+          if (fallback) loadTex(fallback, null);
+          else {
+            tourLoadingText.textContent = "Não foi possível carregar o panorama 360°.";
+          }
+        }
+      );
+    };
+    loadTex(p.imageUrl, p.fallbackUrl);
+
+    if (!tourState.rafId) tourState.rafId = requestAnimationFrame(renderTourLoop);
+  }
+
+  function close360() {
+    tourState.isOpen = false;
+    tourState.mode = null;
+    if (tourState.rafId) {
+      cancelAnimationFrame(tourState.rafId);
+      tourState.rafId = 0;
+    }
+    tourOverlay.classList.remove("is-open");
+    tourOverlay.setAttribute("aria-hidden", "true");
+    clearTourIframe();
+    requestRender();
+  }
+
+  btnBackToMap.addEventListener("click", close360);
+  btn360AutoRotate.addEventListener("click", () => {
+    tourState.autoRotate = !tourState.autoRotate;
+    btn360AutoRotate.classList.toggle("is-on", tourState.autoRotate);
   });
 
   // Botões da interface
@@ -743,6 +955,11 @@
     if (state.model) computeOverview();
     applyViewOffset();
     if (!card.hidden) state.viewOffTarget = state.w > 820 ? 185 : 0;
+    if (tourState.renderer && tourState.camera) {
+      tourState.renderer.setSize(state.w, state.h, false);
+      tourState.camera.aspect = state.w / state.h;
+      tourState.camera.updateProjectionMatrix();
+    }
     requestRender();
   }
 
@@ -805,5 +1022,5 @@
   }
 
   resize();
-  window.RotaDeMoto = { selectPoint, focusRoute, goOverview, playClimbTour, state };
+  window.RotaDeMoto = { selectPoint, focusRoute, goOverview, playClimbTour, open360, close360, state };
 })();

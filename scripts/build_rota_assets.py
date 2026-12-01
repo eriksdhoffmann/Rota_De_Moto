@@ -193,6 +193,12 @@ def build_route_from_osm():
                 "de 90 metros de altura no alto da Serra do Corvo Branco."
             ),
             "googleMapsUrl": f"https://www.google.com/maps/search/?api=1&query={nodes[p2][0]:.6f},{nodes[p2][1]:.6f}",
+            "pano360": {
+                "type": "svembed",
+                "label": "Fenda da Serra do Corvo Branco 360°",
+                "embedUrl": "https://maps.google.com/maps?layer=c&cbll=-28.0552664,-49.3677169&cbp=12,109.86,,0,-14.77&panoid=GTlguYB46UkDsO6m7npYaw&output=svembed",
+                "mapsUrl": "https://www.google.com/maps/place/Fenda+da+Serra+do+Corvo+Branco/@-28.0552664,-49.3677169,1159a,75y,109.86h,75.23t/data=!3m7!1e1!3m5!1sGTlguYB46UkDsO6m7npYaw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D14.766859080792642%26panoid%3DGTlguYB46UkDsO6m7npYaw%26yaw%3D109.86341338546671!7i16384!8i8192!4m9!3m8!1s0x9520570054d1af31:0x27bfc547018ec6a6!8m2!3d-28.0554331!4d-49.3678059!10e5!14m1!1BCgIgARICCAI!16s%2Fg%2F11z7n1xjjq?entry=ttu",
+            },
         },
         {
             "id": "cafe_rota_bikers",
@@ -214,6 +220,15 @@ def build_route_from_osm():
                 "resenha após cruzar a Serra do Corvo Branco."
             ),
             "googleMapsUrl": "https://www.google.com/maps/place/Rota+370+Urubici/@-27.9987446,-49.5544447,17z",
+            "pano360": {
+                "type": "equirect",
+                "label": "Café Rota 370 Urubici 360°",
+                "imageUrl": "assets/panoramas/cafe_rota_bikers_360.jpg",
+                "fallbackUrl": "https://lh3.googleusercontent.com/gpms-cs-s/AM4Q-U-ACZU-6M1mppKcn4BfDv7vBA7MQKk4QwqjuZoepvsEml-nx7SJo-1PQHkNuFnF_j9BCg5E5n8d1Ohk0UzB-R2BdJkTS6zbq28HdoveQ2tZWtPwqLUMBi7m9ciK6wdmiMFehNqo=w4096-h2048",
+                "initialYaw": 180.0,
+                "initialPitch": -10.0,
+                "mapsUrl": "https://www.google.com/maps/place/Rota+370+Urubici/@-27.9984179,-49.5548572,3a,75y,180h,100t/data=!3m8!1e1!3m6!1sCIHM0ogKEICAgIDK_O-SYw!2e10!3e11!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAM4Q-U-ACZU-6M1mppKcn4BfDv7vBA7MQKk4QwqjuZoepvsEml-nx7SJo-1PQHkNuFnF_j9BCg5E5n8d1Ohk0UzB-R2BdJkTS6zbq28HdoveQ2tZWtPwqLUMBi7m9ciK6wdmiMFehNqo%3Dw900-h600-k-no-pi-10-ya180-ro0-fo100!7i5472!8i2736!4m9!3m8!1s0x952043e4ec725553:0xe4c24c65ef0c3f2f!8m2!3d-27.9987446!4d-49.5544447!10e5!14m1!1BCgIgARICCAI!16s%2Fg%2F11hf2c4w1d?entry=ttu",
+            },
         },
         {
             "id": "mirante_urubici",
@@ -235,6 +250,15 @@ def build_route_from_osm():
                 "Catarinense."
             ),
             "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=-28.0245420,-49.6060944",
+            "pano360": {
+                "type": "equirect",
+                "label": "Mirante de Urubici 360°",
+                "imageUrl": "assets/panoramas/mirante_urubici_360.jpg",
+                "fallbackUrl": "https://lh3.googleusercontent.com/gpms-cs-s/AM4Q-U-HSMX4GR-hm1xFoVjPRZsZFo2uuUlqlB84glrgxf3EoyVrQYhnENpyZE4VLsHyG_JzQjSrQ7cUnPyYxzC410RjeIF_Os4_EfNxYM39tFVx_ys2f6uoIvwqlr1QCcC-WUMctezO=w4096-h2048",
+                "initialYaw": 335.12,
+                "initialPitch": 10.43,
+                "mapsUrl": "https://www.google.com/maps/place/28%C2%B001'28.4%22S+49%C2%B036'21.9%22W/@-28.0245119,-49.6060403,3a,75y,335.12h,79.57t/data=!3m8!1e1!3m6!1sCIHM0ogKEICAgIDq2rydlAE!2e10!3e11!6shttps:%2F%2Flh3.googleusercontent.com%2Fgpms-cs-s%2FAM4Q-U-HSMX4GR-hm1xFoVjPRZsZFo2uuUlqlB84glrgxf3EoyVrQYhnENpyZE4VLsHyG_JzQjSrQ7cUnPyYxzC410RjeIF_Os4_EfNxYM39tFVx_ys2f6uoIvwqlr1QCcC-WUMctezO%3Dw900-h600-k-no-pi10.43067614116815-ya335.11768353513287-ro0-fo100!7i4096!8i2048!4m4!3m3!8m2!3d-28.024542!4d-49.6060944?entry=ttu",
+            },
         },
     ]
 
