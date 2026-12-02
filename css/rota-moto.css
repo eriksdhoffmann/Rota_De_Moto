@@ -116,10 +116,11 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 
 /* ---------------------------------------------------------------- rótulos 3D */
 .geo-labels { position: fixed; inset: 0; pointer-events: none; z-index: 10; contain: layout style; }
+.geo-leader-svg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .geo-point-label {
   position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer;
-  transform: translate3d(-50%, -100%, 0); will-change: transform; contain: layout style;
-  display: flex; flex-direction: column; align-items: center; gap: 0;
+  transform: translate3d(-50%, -50%, 0); will-change: transform; contain: layout style;
+  display: inline-flex; align-items: center; justify-content: center;
   border: 0; background: transparent; padding: 0;
   transition: opacity 0.22s;
 }
@@ -135,11 +136,6 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center;
   background: var(--c); color: #fff; font: 900 9.5px/1 "Inter", sans-serif;
 }
-.geo-point-label .stem { width: 1.8px; height: var(--stem-h, 12px); background: var(--c); opacity: 0.92; }
-.geo-point-label .dot {
-  width: 7px; height: 7px; border-radius: 50%; background: #fff;
-  border: 2.2px solid var(--c); margin-top: -1px;
-}
 .geo-point-label:hover .txt,
 .geo-point-label.is-hover .txt { transform: scale(1.08); }
 .geo-point-label.is-active .txt { background: var(--c); color: #fff; }
@@ -147,8 +143,6 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 .geo-point-label.is-faded { opacity: 0.48; }
 .geo-point-label.is-compact .lbl-name { display: none; }
 .geo-point-label.is-compact .txt { padding: 2px; border-width: 2px; background: #fff; }
-.geo-point-label.is-compact .stem { height: 7px; }
-.geo-point-label.is-compact .dot { width: 5px; height: 5px; border-width: 1.5px; }
 
 /* ---------------------------------------------------------------- card */
 .geo-card {

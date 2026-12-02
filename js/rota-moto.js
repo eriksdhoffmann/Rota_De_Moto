@@ -284,19 +284,21 @@
   }
 
   // --------------------------------------------------------------------------
-  // Pontos da rota, legenda e rótulos 3D
+  // Pontos da rota, legenda e rótulos 3D (com anti-sobreposição + linhas-guia)
   // --------------------------------------------------------------------------
-  const STEM_HEIGHTS = {
-    grao_para: 10,
-    fenda_corvo_branco: 22,
-    cafe_rota_bikers: 36,
-    mirante_urubici: 8,
+  const leaderSvg = $("geoLeaderSvg");
+  const leaderEls = {};
+  const LABEL_OFFSETS = {
+    grao_para: { dx: 24, dy: -26 },
+    fenda_corvo_branco: { dx: 54, dy: -36 },
+    cafe_rota_bikers: { dx: -8, dy: -58 },
+    mirante_urubici: { dx: -64, dy: -22 },
   };
 
   function buildPoints() {
     state.points = DATA.points.map((pt) => {
       const world = localToWorld(pt.localPos, 0);
-      const labelWorld = localToWorld(pt.localPos, 0.022);
+      const labelWorld = localToWorld(pt.localPos, 0.016);
       const obj = Object.assign({}, pt, { world, labelWorld });
       state.byId[pt.id] = obj;
       return obj;
@@ -329,20 +331,19 @@
   }
 
   function buildLabels() {
+    const svgNS = "http://www.w3.org/2000/svg";
     state.points.forEach((pt) => {
       const el = document.createElement("button");
       el.type = "button";
       el.className = "geo-point-label";
       el.style.setProperty("--c", pt.color);
-      el.style.setProperty("--stem-h", (STEM_HEIGHTS[pt.id] || 14) + "px");
       el.title = pt.order + ". " + pt.name + " (" + Number(pt.km).toFixed(1).replace(".", ",") + " km)";
       el.innerHTML =
         '<span class="txt"><span class="num">' + pt.order + "</span>" +
         (pt.emblem ? '<span class="lbl-emblem"><img src="' + pt.emblem + '" alt="" /></span>' : "") +
         '<span class="lbl-name">' + pt.shortName + "</span>" +
         (pt.pano360 ? '<span class="lbl-360">360°</span>' : "") +
-        "</span>" +
-        '<span class="stem"></span><span class="dot"></span>';
+        "</span>";
       el.addEventListener("mouseenter", () => setHover(pt.id));
       el.addEventListener("mouseleave", () => setHover(null));
       el.addEventListener("click", (ev) => {
@@ -351,13 +352,31 @@
       });
       labelsLayer.appendChild(el);
       labelEls[pt.id] = el;
+
+      if (leaderSvg) {
+        const line = document.createElementNS(svgNS, "line");
+        line.setAttribute("stroke", pt.color);
+        line.setAttribute("stroke-width", "1.8");
+        line.setAttribute("stroke-linecap", "round");
+        line.setAttribute("opacity", "0.92");
+        const dot = document.createElementNS(svgNS, "circle");
+        dot.setAttribute("r", "3.6");
+        dot.setAttribute("fill", "#ffffff");
+        dot.setAttribute("stroke", pt.color);
+        dot.setAttribute("stroke-width", "2.2");
+        leaderSvg.appendChild(line);
+        leaderSvg.appendChild(dot);
+        leaderEls[pt.id] = { line, dot };
+      }
     });
   }
 
   const tmpV = new THREE.Vector3();
   function updateLabels() {
     const dCam = state.routeFrame ? camera.position.distanceTo(state.routeFrame.center) : 3.0;
-    const isCompact = dCam > 1.35;
+    const isCompact = dCam > 1.85;
+    const items = [];
+
     for (let i = 0; i < state.points.length; i++) {
       const pt = state.points[i];
       const el = labelEls[pt.id];
@@ -365,10 +384,79 @@
       el.classList.toggle("is-compact", isCompact);
       tmpV.copy(pt.labelWorld).project(camera);
       const vis = tmpV.z < 1 && tmpV.z > -1 && Math.abs(tmpV.x) < 1.15 && Math.abs(tmpV.y) < 1.15;
-      const x = (tmpV.x * 0.5 + 0.5) * state.w;
-      const y = (-tmpV.y * 0.5 + 0.5) * state.h;
-      el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) translate(-50%,-100%)";
-      el.style.visibility = vis ? "visible" : "hidden";
+      const ax = (tmpV.x * 0.5 + 0.5) * state.w;
+      const ay = (-tmpV.y * 0.5 + 0.5) * state.h;
+      if (!vis) {
+        el.style.visibility = "hidden";
+        const ld = leaderEls[pt.id];
+        if (ld) {
+          ld.line.setAttribute("visibility", "hidden");
+          ld.dot.setAttribute("visibility", "hidden");
+        }
+        continue;
+      }
+      const off = LABEL_OFFSETS[pt.id] || { dx: 0, dy: -28 };
+      const scale = isCompact ? 0.55 : 1.0;
+      const w = el.offsetWidth || (isCompact ? 42 : 140);
+      const h = el.offsetHeight || 26;
+      const tx = ax + off.dx * scale;
+      const ty = ay + off.dy * scale;
+      items.push({ pt, el, ax, ay, tx, ty, lx: tx, ly: ty, w, h });
+    }
+
+    // Solver iterativo de anti-sobreposição 2D entre caixas dos rótulos
+    const padX = isCompact ? 6 : 12;
+    const padY = isCompact ? 6 : 10;
+    for (let iter = 0; iter < 22; iter++) {
+      for (let i = 0; i < items.length; i++) {
+        for (let j = i + 1; j < items.length; j++) {
+          const a = items[i];
+          const b = items[j];
+          const reqX = (a.w + b.w) * 0.5 + padX;
+          const reqY = (a.h + b.h) * 0.5 + padY;
+          const dx = b.lx - a.lx;
+          const dy = b.ly - a.ly;
+          const ovX = reqX - Math.abs(dx);
+          const ovY = reqY - Math.abs(dy);
+          if (ovX > 0 && ovY > 0) {
+            if (ovY <= ovX) {
+              const sy = dy >= 0 ? 1 : -1;
+              const push = ovY * 0.52;
+              a.ly -= sy * push;
+              b.ly += sy * push;
+            } else {
+              const sx = dx >= 0 ? 1 : -1;
+              const push = ovX * 0.52;
+              a.lx -= sx * push;
+              b.lx += sx * push;
+            }
+          }
+        }
+      }
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i];
+        it.lx += (it.tx - it.lx) * 0.08;
+        it.ly += (it.ty - it.ly) * 0.08;
+        it.lx = THREE.MathUtils.clamp(it.lx, it.w * 0.5 + 12, state.w - it.w * 0.5 - 12);
+        it.ly = THREE.MathUtils.clamp(it.ly, it.h * 0.5 + 72, state.h - it.h * 0.5 - 92);
+      }
+    }
+
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      it.el.style.transform = "translate3d(" + it.lx.toFixed(1) + "px," + it.ly.toFixed(1) + "px,0) translate(-50%,-50%)";
+      it.el.style.visibility = "visible";
+      const ld = leaderEls[it.pt.id];
+      if (ld) {
+        ld.line.setAttribute("x1", it.ax.toFixed(1));
+        ld.line.setAttribute("y1", it.ay.toFixed(1));
+        ld.line.setAttribute("x2", it.lx.toFixed(1));
+        ld.line.setAttribute("y2", it.ly.toFixed(1));
+        ld.line.setAttribute("visibility", "visible");
+        ld.dot.setAttribute("cx", it.ax.toFixed(1));
+        ld.dot.setAttribute("cy", it.ay.toFixed(1));
+        ld.dot.setAttribute("visibility", "visible");
+      }
     }
   }
 
