@@ -355,3 +355,44 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   .tour360-back { padding: 9px 12px; font-size: 12px; }
 }
 
+/* ---------------------------------------------------------------- emblema Rota Biker */
+.geo-emblem-dot {
+  width: 22px; height: 22px; border-radius: 50%; background: #fff;
+  border: 1.8px solid var(--c); padding: 2px; flex: 0 0 auto;
+  display: grid; place-items: center;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+}
+.geo-emblem-dot img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.geo-point-label .lbl-emblem {
+  width: 18px; height: 18px; border-radius: 50%; background: #fff;
+  border: 1.5px solid var(--c); padding: 1.5px;
+  display: inline-grid; place-items: center;
+}
+.geo-point-label .lbl-emblem img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.geo-point-label.is-compact .lbl-emblem { width: 16px; height: 16px; }
+
+.geo-card-emblem {
+  display: flex; align-items: center; gap: 11px; margin: 10px 0 2px;
+  padding: 8px 11px; border-radius: 11px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.11), rgba(15, 23, 42, 0.04));
+  border: 1px solid rgba(245, 158, 11, 0.34);
+  text-decoration: none; color: var(--ink);
+  transition: background 0.15s, border-color 0.15s;
+}
+.geo-card-emblem:hover {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(15, 23, 42, 0.06));
+  border-color: rgba(245, 158, 11, 0.6);
+}
+.geo-card-emblem-badge {
+  width: 38px; height: 38px; border-radius: 50%; background: #fff; flex: 0 0 38px;
+  padding: 4px; border: 2px solid var(--c);
+  display: grid; place-items: center;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+}
+.geo-card-emblem-badge img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.geo-card-emblem-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.geo-card-emblem-text strong { font-size: 12px; font-weight: 800; color: var(--ink); }
+.geo-card-emblem-text small { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+
+

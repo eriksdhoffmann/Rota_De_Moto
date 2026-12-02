@@ -316,6 +316,7 @@
           '<span class="geo-step-name">' + pt.shortName + "</span>" +
           '<span class="geo-step-meta">' + pt.municipio + " · " + pt.altM + " m</span>" +
         "</span>" +
+        (pt.emblem ? '<span class="geo-emblem-dot" title="' + (pt.emblemLabel || "Rota Biker") + '"><img src="' + pt.emblem + '" alt="" /></span>' : "") +
         (pt.pano360 ? '<span class="geo-legend-360">360°</span>' : "") +
         '<span class="geo-step-km">' + Number(pt.km).toFixed(1).replace(".", ",") + " km</span>";
       btn.addEventListener("mouseenter", () => setHover(pt.id));
@@ -336,7 +337,9 @@
       el.style.setProperty("--stem-h", (STEM_HEIGHTS[pt.id] || 14) + "px");
       el.title = pt.order + ". " + pt.name + " (" + Number(pt.km).toFixed(1).replace(".", ",") + " km)";
       el.innerHTML =
-        '<span class="txt"><span class="num">' + pt.order + '</span><span class="lbl-name">' + pt.shortName + "</span>" +
+        '<span class="txt"><span class="num">' + pt.order + "</span>" +
+        (pt.emblem ? '<span class="lbl-emblem"><img src="' + pt.emblem + '" alt="" /></span>' : "") +
+        '<span class="lbl-name">' + pt.shortName + "</span>" +
         (pt.pano360 ? '<span class="lbl-360">360°</span>' : "") +
         "</span>" +
         '<span class="stem"></span><span class="dot"></span>';
@@ -495,6 +498,12 @@
       "<h2>" + pt.name + "</h2>" +
       '<div class="subtitle">' + pt.subtitle + "</div>" +
       "<p>" + pt.description + "</p>" +
+      (pt.emblem
+        ? '<a class="geo-card-emblem" href="' + (pt.emblemUrl || "https://monumentobikers.com.br/") + '" target="_blank" rel="noopener">' +
+            '<span class="geo-card-emblem-badge"><img src="' + pt.emblem + '" alt="' + (pt.emblemLabel || "Monumento Rota Biker") + '" /></span>' +
+            '<span class="geo-card-emblem-text"><strong>' + (pt.emblemLabel || "Monumento Rota Biker") + "</strong><small>Cumprimento Biker · monumentobikers.com.br ↗</small></span>" +
+          "</a>"
+        : "") +
       '<div class="geo-b-stats">' +
         '<div class="geo-b-stat"><div class="geo-b-stat-k">Percurso</div><div class="geo-b-stat-v">' + Number(pt.km).toFixed(1).replace(".", ",") + " km</div></div>" +
         '<div class="geo-b-stat"><div class="geo-b-stat-k">Altitude</div><div class="geo-b-stat-v">' + pt.altM + " m</div></div>" +

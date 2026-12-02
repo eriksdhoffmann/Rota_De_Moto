@@ -220,6 +220,9 @@ def build_route_from_osm():
                 "resenha após cruzar a Serra do Corvo Branco."
             ),
             "googleMapsUrl": "https://www.google.com/maps/place/Rota+370+Urubici/@-27.9987446,-49.5544447,17z",
+            "emblem": "assets/img/monumento-rota-biker.png",
+            "emblemLabel": "Monumento 04 · Rota Biker",
+            "emblemUrl": "https://monumentobikers.com.br/",
             "pano360": {
                 "type": "equirect",
                 "label": "Café Rota 370 Urubici 360°",
