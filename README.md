@@ -1,7 +1,7 @@
 # 🏍️ Rota de Moto — Mapa 3D GLB · Serra do Corvo Branco (SC)
 
 Mapa topográfico 3D interativo de Santa Catarina em formato **`.glb`** (mesma base de relevo e satélite do [`Geoturismo_Interativo`](https://github.com/eriksdhoffmann/Geoturismo_Interativo) / [`3dmap.app`](https://3dmap.app/geoheritage/ra/index.php?id=sc)), **sem regiões turísticas**, estruturado com o **shapefile (SHP)** e a malha 3D embutida da rota **Serra do Corvo Branco** no sentido inverso (**subindo a serra** a partir de **Grão-Pará**).
-
+https://eriksdhoffmann.github.io/Rota_De_Moto/
 ---
 
 ## 📍 Roteiro em Ordem de Subida (`60,75 km` · SC-370 / SC-110)
