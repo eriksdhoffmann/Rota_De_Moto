@@ -1,0 +1,860 @@
+<?xml version='1.0' encoding='utf-8'?>
+<qgis projectname="Rotas de Moto - Santa Catarina (SC)" version="3.34.0-Prizren"><title>Rotas de Moto - Santa Catarina (SC)</title><projectCrs><srs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=longlat +datum=WGS84 +no_defs</proj4><srsid>3452</srsid><srid>4326</srid><authid>EPSG:4326</authid><description>WGS 84</description><projectionacronym>longlat</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>true</geographicflag></spatialrefsys></srs></projectCrs><mapcanvas name="theMapCanvas" annotationsVisible="1"><units>degrees</units><extent><xmin>-54.0908</xmin><ymin>-29.6054</ymin><xmax>-48.1299</xmax><ymax>-25.7285</ymax></extent><destinationsrs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=longlat +datum=WGS84 +no_defs</proj4><srsid>3452</srsid><srid>4326</srid><authid>EPSG:4326</authid><description>WGS 84</description><projectionacronym>longlat</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>true</geographicflag></spatialrefsys></destinationsrs></mapcanvas><layer-tree-group><layer-tree-group name="1. Rodovias / Motociclismo (SC)" checked="Qt::Checked" expanded="1"><layer-tree-layer id="pontos_parada_rodovia_90ad20fa0f28" name="Pontos de Parada (Rodovias)" source="./SC_Motociclismo_Rodovias.gpkg|layername=pontos_parada_rodovia" providerKey="ogr" checked="Qt::Checked" expanded="1" /><layer-tree-layer id="rodovia_cenica_serra_78ff60e054ea" name="Serras Cênicas Pavimentadas" source="./SC_Motociclismo_Rodovias.gpkg|layername=rodovia_cenica_serra" providerKey="ogr" checked="Qt::Checked" expanded="1" /><layer-tree-layer id="rodovia_litoranea_7a2356c71e89" name="Rodovia Litorânea" source="./SC_Motociclismo_Rodovias.gpkg|layername=rodovia_litoranea" providerKey="ogr" checked="Qt::Checked" expanded="1" /><layer-tree-layer id="rodovia_touring_regional_db375b43569b" name="Rodovia Touring Regional" source="./SC_Motociclismo_Rodovias.gpkg|layername=rodovia_touring_regional" providerKey="ogr" checked="Qt::Checked" expanded="1" /><layer-tree-layer id="rodovia_viagem_velok_sc_a826337c62ab" name="Viagens Velok (Trecho SC)" source="./SC_Motociclismo_Rodovias.gpkg|layername=rodovia_viagem_velok_sc" providerKey="ogr" checked="Qt::Checked" expanded="1" /></layer-tree-group><layer-tree-group name="2. Trilhas / Moto-Trail (SC)" checked="Qt::Checked" expanded="1"><layer-tree-layer id="pontos_trilha_e_cachoeiras_9279d5256faa" name="Pontos &amp; Cachoeiras (Trilhas)" source="./SC_MotoTrail_Trilhas.gpkg|layername=pontos_trilha_e_cachoeiras" providerKey="ogr" checked="Qt::Checked" expanded="1" /><layer-tree-layer id="bigtrail_adventure_moderada_6313a5ecb9cd" name="Big Trail / Adventure (Moderada)" source="./SC_MotoTrail_Trilhas.gpkg|layername=bigtrail_adventure_moderada" providerKey="ogr" checked="Qt::Checked" expanded="1" /><layer-tree-layer id="trail_terra_e_rural_b921ad4c4c5b" name="Trail / Terra &amp; Rural (Fácil/Difícil)" source="./SC_MotoTrail_Trilhas.gpkg|layername=trail_terra_e_rural" providerKey="ogr" checked="Qt::Checked" expanded="1" /><layer-tree-layer id="offroad_tecnico_enduro_8c3fdc24f69d" name="Off-Road Técnico / Enduro (Muito Difícil)" source="./SC_MotoTrail_Trilhas.gpkg|layername=offroad_tecnico_enduro" providerKey="ogr" checked="Qt::Checked" expanded="1" /></layer-tree-group><layer-tree-group name="3. Classificação por Dificuldade" checked="Qt::Unchecked" expanded="0"><layer-tree-layer id="dificuldade_1_facil_e410bb1112ae" name="Nível 1 - Fácil" source="./SC_Rotas_Por_Dificuldade.gpkg|layername=dificuldade_1_facil" providerKey="ogr" checked="Qt::Unchecked" expanded="1" /><layer-tree-layer id="dificuldade_2_moderada_793dbe3ab850" name="Nível 2 - Moderada" source="./SC_Rotas_Por_Dificuldade.gpkg|layername=dificuldade_2_moderada" providerKey="ogr" checked="Qt::Unchecked" expanded="1" /><layer-tree-layer id="dificuldade_3_dificil_b041bd7917c7" name="Nível 3 - Difícil" source="./SC_Rotas_Por_Dificuldade.gpkg|layername=dificuldade_3_dificil" providerKey="ogr" checked="Qt::Unchecked" expanded="1" /><layer-tree-layer id="dificuldade_4_muito_dificil_90e3de26c469" name="Nível 4 - Muito Difícil" source="./SC_Rotas_Por_Dificuldade.gpkg|layername=dificuldade_4_muito_dificil" providerKey="ogr" checked="Qt::Unchecked" expanded="1" /></layer-tree-group><layer-tree-group name="4. Consolidado &amp; Viagens Completas Velok" checked="Qt::Unchecked" expanded="0"><layer-tree-layer id="pontos_parada_e_apoio_bb9643739b57" name="Todos os Pontos (SC)" source="./SC_Rotas_Moto_Completo.gpkg|layername=pontos_parada_e_apoio" providerKey="ogr" checked="Qt::Unchecked" expanded="1" /><layer-tree-layer id="rotas_rodovia_motociclismo_f9efa9ccbb40" name="Todas as Rodovias SC" source="./SC_Rotas_Moto_Completo.gpkg|layername=rotas_rodovia_motociclismo" providerKey="ogr" checked="Qt::Unchecked" expanded="1" /><layer-tree-layer id="rotas_trilha_moto_trail_bae9427eaa75" name="Todas as Trilhas SC" source="./SC_Rotas_Moto_Completo.gpkg|layername=rotas_trilha_moto_trail" providerKey="ogr" checked="Qt::Unchecked" expanded="1" /><layer-tree-layer id="rotas_velok_viagens_completas_a66a03b3fabe" name="Viagens Velok Completas (Fora de SC)" source="./SC_Rotas_Moto_Completo.gpkg|layername=rotas_velok_viagens_completas" providerKey="ogr" checked="Qt::Unchecked" expanded="1" /></layer-tree-group><layer-tree-group name="5. Base Santa Catarina &amp; Mapa" checked="Qt::Checked" expanded="1"><layer-tree-layer id="limite_santa_catarina_26f5ff6f9456" name="Limite Estadual (SC)" source="./SC_Rotas_Moto_Completo.gpkg|layername=limite_santa_catarina" providerKey="ogr" checked="Qt::Checked" expanded="1" /><layer-tree-layer id="OpenStreetMap_1d20ecf5bd" name="OpenStreetMap (Mapa Base)" source="type=xyz&amp;url=https://tile.openstreetmap.org/%7Bz%7D/%7Bx%7D/%7By%7D.png&amp;zmax=19&amp;zmin=0" providerKey="wms" checked="Qt::Checked" expanded="1" /></layer-tree-group></layer-tree-group><projectlayers><maplayer type="vector" geometry="Point" simplifyDrawingHints="1" autoRefreshEnabled="0" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" readOnly="0"><id>pontos_parada_rodovia_90ad20fa0f28</id><datasource>./SC_Motociclismo_Rodovias.gpkg|layername=pontos_parada_rodovia</datasource><layername>Pontos de Parada (Rodovias)</layername><srs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=longlat +datum=WGS84 +no_defs</proj4><srsid>3452</srsid><srid>4326</srid><authid>EPSG:4326</authid><description>WGS 84</description><projectionacronym>longlat</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>true</geographicflag></spatialrefsys></srs><provider encoding="UTF-8">ogr</provider><extent><xmin>-53.647805</xmin><ymin>-29.102068</ymin><xmax>-48.4582115</xmax><ymax>-26.259605</ymax></extent><renderer-v2 attr="tipo_ponto" enableorderby="0" forceraster="0" referencescale="-1" symbollevels="0" type="categorizedSymbol">
+    <categories>
+      <category render="true" symbol="0" value="Mirante / Monumento Biker" label="Mirante / Monumento Biker" /><category render="true" symbol="1" value="Cachoeira / Ponto Turístico" label="Cachoeira / Ponto Turístico" /><category render="true" symbol="2" value="Travessia / Obstáculo Trail" label="Travessia / Obstáculo Trail" /><category render="true" symbol="3" value="Apoio / Abastecimento / Café" label="Apoio / Abastecimento / Café" /><category render="true" symbol="4" value="Parada de Viagem (Velok)" label="Parada de Viagem (Velok)" /><category render="true" symbol="5" value="Ponto de Interesse Trail" label="Ponto de Interesse Trail" />
+    </categories>
+    <symbols>
+      <symbol alpha="1" clip_to_extent="1" force_rhr="0" name="0" type="marker">
+          <layer class="SimpleMarker" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="color" type="QString" value="239,68,68,255" />
+              <Option name="outline_color" type="QString" value="255,255,255,255" />
+              <Option name="outline_width" type="QString" value="0.4" />
+              <Option name="size" type="QString" value="3.2" />
+              <Option name="size_unit" type="QString" value="MM" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="1" type="marker">
+          <layer class="SimpleMarker" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="color" type="QString" value="14,165,233,255" />
+              <Option name="outline_color" type="QString" value="255,255,255,255" />
+              <Option name="outline_width" type="QString" value="0.4" />
+              <Option name="size" type="QString" value="3.0" />
+              <Option name="size_unit" type="QString" value="MM" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="2" type="marker">
+          <layer class="SimpleMarker" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="color" type="QString" value="124,58,237,255" />
+              <Option name="outline_color" type="QString" value="255,255,255,255" />
+              <Option name="outline_width" type="QString" value="0.4" />
+              <Option name="size" type="QString" value="2.8" />
+              <Option name="size_unit" type="QString" value="MM" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="3" type="marker">
+          <layer class="SimpleMarker" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="color" type="QString" value="245,158,11,255" />
+              <Option name="outline_color" type="QString" value="255,255,255,255" />
+              <Option name="outline_width" type="QString" value="0.4" />
+              <Option name="size" type="QString" value="2.8" />
+              <Option name="size_unit" type="QString" value="MM" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="4" type="marker">
+          <layer class="SimpleMarker" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="color" type="QString" value="16,185,129,255" />
+              <Option name="outline_color" type="QString" value="255,255,255,255" />
+              <Option name="outline_width" type="QString" value="0.4" />
+              <Option name="size" type="QString" value="2.8" />
+              <Option name="size_unit" type="QString" value="MM" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="5" type="marker">
+          <layer class="SimpleMarker" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="color" type="QString" value="100,116,139,255" />
+              <Option name="outline_color" type="QString" value="255,255,255,255" />
+              <Option name="outline_width" type="QString" value="0.4" />
+              <Option name="size" type="QString" value="2.4" />
+              <Option name="size_unit" type="QString" value="MM" />
+            </Option>
+          </layer>
+        </symbol>
+    </symbols>
+  </renderer-v2>
+<layerGeometryType>0</layerGeometryType></maplayer><maplayer type="vector" geometry="LineString" simplifyDrawingHints="1" autoRefreshEnabled="0" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" readOnly="0"><id>rodovia_cenica_serra_78ff60e054ea</id><datasource>./SC_Motociclismo_Rodovias.gpkg|layername=rodovia_cenica_serra</datasource><layername>Serras Cênicas Pavimentadas</layername><srs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=longlat +datum=WGS84 +no_defs</proj4><srsid>3452</srsid><srid>4326</srid><authid>EPSG:4326</authid><description>WGS 84</description><projectionacronym>longlat</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>true</geographicflag></spatialrefsys></srs><provider encoding="UTF-8">ogr</provider><extent><xmin>-50.068135</xmin><ymin>-28.831629</ymin><xmax>-48.931734</xmax><ymax>-26.164647</ymax></extent><renderer-v2 attr="dificuldade" enableorderby="0" forceraster="0" referencescale="-1" symbollevels="0" type="categorizedSymbol">
+    <categories>
+      <category render="true" symbol="0" value="Fácil" label="1 - Fácil (Asfalto/Terra Leve)" /><category render="true" symbol="1" value="Moderada" label="2 - Moderada" /><category render="true" symbol="2" value="Difícil" label="3 - Difícil" /><category render="true" symbol="3" value="Muito Difícil" label="4 - Muito Difícil (Técnica)" />
+    </categories>
+    <symbols>
+      <symbol alpha="1" clip_to_extent="1" force_rhr="0" name="0" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="16,185,129,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="0.95" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="1" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="245,158,11,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.05" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="2" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="239,68,68,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.15" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="3" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="124,58,237,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.25" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol>
+    </symbols>
+  </renderer-v2>
+<layerGeometryType>1</layerGeometryType></maplayer><maplayer type="vector" geometry="LineString" simplifyDrawingHints="1" autoRefreshEnabled="0" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" readOnly="0"><id>rodovia_litoranea_7a2356c71e89</id><datasource>./SC_Motociclismo_Rodovias.gpkg|layername=rodovia_litoranea</datasource><layername>Rodovia Litorânea</layername><srs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=longlat +datum=WGS84 +no_defs</proj4><srsid>3452</srsid><srid>4326</srid><authid>EPSG:4326</authid><description>WGS 84</description><projectionacronym>longlat</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>true</geographicflag></spatialrefsys></srs><provider encoding="UTF-8">ogr</provider><extent><xmin>-48.812899</xmin><ymin>-28.483659</ymin><xmax>-48.62144</xmax><ymax>-28.027699</ymax></extent><renderer-v2 attr="dificuldade" enableorderby="0" forceraster="0" referencescale="-1" symbollevels="0" type="categorizedSymbol">
+    <categories>
+      <category render="true" symbol="0" value="Fácil" label="1 - Fácil (Asfalto/Terra Leve)" /><category render="true" symbol="1" value="Moderada" label="2 - Moderada" /><category render="true" symbol="2" value="Difícil" label="3 - Difícil" /><category render="true" symbol="3" value="Muito Difícil" label="4 - Muito Difícil (Técnica)" />
+    </categories>
+    <symbols>
+      <symbol alpha="1" clip_to_extent="1" force_rhr="0" name="0" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="16,185,129,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="0.95" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="1" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="245,158,11,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.05" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="2" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="239,68,68,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.15" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="3" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="124,58,237,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.25" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol>
+    </symbols>
+  </renderer-v2>
+<layerGeometryType>1</layerGeometryType></maplayer><maplayer type="vector" geometry="LineString" simplifyDrawingHints="1" autoRefreshEnabled="0" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" readOnly="0"><id>rodovia_touring_regional_db375b43569b</id><datasource>./SC_Motociclismo_Rodovias.gpkg|layername=rodovia_touring_regional</datasource><layername>Rodovia Touring Regional</layername><srs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=longlat +datum=WGS84 +no_defs</proj4><srsid>3452</srsid><srid>4326</srid><authid>EPSG:4326</authid><description>WGS 84</description><projectionacronym>longlat</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>true</geographicflag></spatialrefsys></srs><provider encoding="UTF-8">ogr</provider><extent><xmin>-51.507985</xmin><ymin>-27.398905</ymin><xmax>-49.177014</xmax><ymax>-26.723086</ymax></extent><renderer-v2 attr="dificuldade" enableorderby="0" forceraster="0" referencescale="-1" symbollevels="0" type="categorizedSymbol">
+    <categories>
+      <category render="true" symbol="0" value="Fácil" label="1 - Fácil (Asfalto/Terra Leve)" /><category render="true" symbol="1" value="Moderada" label="2 - Moderada" /><category render="true" symbol="2" value="Difícil" label="3 - Difícil" /><category render="true" symbol="3" value="Muito Difícil" label="4 - Muito Difícil (Técnica)" />
+    </categories>
+    <symbols>
+      <symbol alpha="1" clip_to_extent="1" force_rhr="0" name="0" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="16,185,129,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="0.95" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="1" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="245,158,11,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.05" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="2" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="239,68,68,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.15" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="3" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="124,58,237,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.25" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol>
+    </symbols>
+  </renderer-v2>
+<layerGeometryType>1</layerGeometryType></maplayer><maplayer type="vector" geometry="LineString" simplifyDrawingHints="1" autoRefreshEnabled="0" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" readOnly="0"><id>rodovia_viagem_velok_sc_a826337c62ab</id><datasource>./SC_Motociclismo_Rodovias.gpkg|layername=rodovia_viagem_velok_sc</datasource><layername>Viagens Velok (Trecho SC)</layername><srs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=longlat +datum=WGS84 +no_defs</proj4><srsid>3452</srsid><srid>4326</srid><authid>EPSG:4326</authid><description>WGS 84</description><projectionacronym>longlat</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>true</geographicflag></spatialrefsys></srs><provider encoding="UTF-8">ogr</provider><extent><xmin>-53.6699972948378</xmin><ymin>-29.29604479142883</ymin><xmax>-48.45821</xmax><ymax>-25.97872729314956</ymax></extent><renderer-v2 attr="dificuldade" enableorderby="0" forceraster="0" referencescale="-1" symbollevels="0" type="categorizedSymbol">
+    <categories>
+      <category render="true" symbol="0" value="Fácil" label="1 - Fácil (Asfalto/Terra Leve)" /><category render="true" symbol="1" value="Moderada" label="2 - Moderada" /><category render="true" symbol="2" value="Difícil" label="3 - Difícil" /><category render="true" symbol="3" value="Muito Difícil" label="4 - Muito Difícil (Técnica)" />
+    </categories>
+    <symbols>
+      <symbol alpha="1" clip_to_extent="1" force_rhr="0" name="0" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="16,185,129,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="0.95" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="1" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="245,158,11,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.05" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="2" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="239,68,68,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.15" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="3" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="124,58,237,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.25" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol>
+    </symbols>
+  </renderer-v2>
+<layerGeometryType>1</layerGeometryType></maplayer><maplayer type="vector" geometry="Point" simplifyDrawingHints="1" autoRefreshEnabled="0" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" readOnly="0"><id>pontos_trilha_e_cachoeiras_9279d5256faa</id><datasource>./SC_MotoTrail_Trilhas.gpkg|layername=pontos_trilha_e_cachoeiras</datasource><layername>Pontos &amp; Cachoeiras (Trilhas)</layername><srs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=longlat +datum=WGS84 +no_defs</proj4><srsid>3452</srsid><srid>4326</srid><authid>EPSG:4326</authid><description>WGS 84</description><projectionacronym>longlat</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>true</geographicflag></spatialrefsys></srs><provider encoding="UTF-8">ogr</provider><extent><xmin>-49.627730808562</xmin><ymin>-28.39837711023</ymin><xmax>-48.75088</xmax><ymax>-26.244478</ymax></extent><renderer-v2 attr="tipo_ponto" enableorderby="0" forceraster="0" referencescale="-1" symbollevels="0" type="categorizedSymbol">
+    <categories>
+      <category render="true" symbol="0" value="Mirante / Monumento Biker" label="Mirante / Monumento Biker" /><category render="true" symbol="1" value="Cachoeira / Ponto Turístico" label="Cachoeira / Ponto Turístico" /><category render="true" symbol="2" value="Travessia / Obstáculo Trail" label="Travessia / Obstáculo Trail" /><category render="true" symbol="3" value="Apoio / Abastecimento / Café" label="Apoio / Abastecimento / Café" /><category render="true" symbol="4" value="Parada de Viagem (Velok)" label="Parada de Viagem (Velok)" /><category render="true" symbol="5" value="Ponto de Interesse Trail" label="Ponto de Interesse Trail" />
+    </categories>
+    <symbols>
+      <symbol alpha="1" clip_to_extent="1" force_rhr="0" name="0" type="marker">
+          <layer class="SimpleMarker" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="color" type="QString" value="239,68,68,255" />
+              <Option name="outline_color" type="QString" value="255,255,255,255" />
+              <Option name="outline_width" type="QString" value="0.4" />
+              <Option name="size" type="QString" value="3.2" />
+              <Option name="size_unit" type="QString" value="MM" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="1" type="marker">
+          <layer class="SimpleMarker" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="color" type="QString" value="14,165,233,255" />
+              <Option name="outline_color" type="QString" value="255,255,255,255" />
+              <Option name="outline_width" type="QString" value="0.4" />
+              <Option name="size" type="QString" value="3.0" />
+              <Option name="size_unit" type="QString" value="MM" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="2" type="marker">
+          <layer class="SimpleMarker" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="color" type="QString" value="124,58,237,255" />
+              <Option name="outline_color" type="QString" value="255,255,255,255" />
+              <Option name="outline_width" type="QString" value="0.4" />
+              <Option name="size" type="QString" value="2.8" />
+              <Option name="size_unit" type="QString" value="MM" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="3" type="marker">
+          <layer class="SimpleMarker" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="color" type="QString" value="245,158,11,255" />
+              <Option name="outline_color" type="QString" value="255,255,255,255" />
+              <Option name="outline_width" type="QString" value="0.4" />
+              <Option name="size" type="QString" value="2.8" />
+              <Option name="size_unit" type="QString" value="MM" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="4" type="marker">
+          <layer class="SimpleMarker" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="color" type="QString" value="16,185,129,255" />
+              <Option name="outline_color" type="QString" value="255,255,255,255" />
+              <Option name="outline_width" type="QString" value="0.4" />
+              <Option name="size" type="QString" value="2.8" />
+              <Option name="size_unit" type="QString" value="MM" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="5" type="marker">
+          <layer class="SimpleMarker" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="color" type="QString" value="100,116,139,255" />
+              <Option name="outline_color" type="QString" value="255,255,255,255" />
+              <Option name="outline_width" type="QString" value="0.4" />
+              <Option name="size" type="QString" value="2.4" />
+              <Option name="size_unit" type="QString" value="MM" />
+            </Option>
+          </layer>
+        </symbol>
+    </symbols>
+  </renderer-v2>
+<layerGeometryType>0</layerGeometryType></maplayer><maplayer type="vector" geometry="LineString" simplifyDrawingHints="1" autoRefreshEnabled="0" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" readOnly="0"><id>bigtrail_adventure_moderada_6313a5ecb9cd</id><datasource>./SC_MotoTrail_Trilhas.gpkg|layername=bigtrail_adventure_moderada</datasource><layername>Big Trail / Adventure (Moderada)</layername><srs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=longlat +datum=WGS84 +no_defs</proj4><srsid>3452</srsid><srid>4326</srid><authid>EPSG:4326</authid><description>WGS 84</description><projectionacronym>longlat</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>true</geographicflag></spatialrefsys></srs><provider encoding="UTF-8">ogr</provider><extent><xmin>-49.382459</xmin><ymin>-28.041043</ymin><xmax>-48.744034</xmax><ymax>-26.189967</ymax></extent><renderer-v2 attr="dificuldade" enableorderby="0" forceraster="0" referencescale="-1" symbollevels="0" type="categorizedSymbol">
+    <categories>
+      <category render="true" symbol="0" value="Fácil" label="1 - Fácil (Terra Batida)" /><category render="true" symbol="1" value="Moderada" label="2 - Moderada (Big Trail)" /><category render="true" symbol="2" value="Difícil" label="3 - Difícil (Trail / Dual-Sport)" /><category render="true" symbol="3" value="Muito Difícil" label="4 - Muito Difícil (Enduro / Pedra)" />
+    </categories>
+    <symbols>
+      <symbol alpha="1" clip_to_extent="1" force_rhr="0" name="0" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="16,185,129,255" />
+              <Option name="line_style" type="QString" value="dash" />
+              <Option name="line_width" type="QString" value="0.95" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="1" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="245,158,11,255" />
+              <Option name="line_style" type="QString" value="dash" />
+              <Option name="line_width" type="QString" value="1.05" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="2" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="239,68,68,255" />
+              <Option name="line_style" type="QString" value="dash" />
+              <Option name="line_width" type="QString" value="1.15" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="3" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="124,58,237,255" />
+              <Option name="line_style" type="QString" value="dash" />
+              <Option name="line_width" type="QString" value="1.30" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol>
+    </symbols>
+  </renderer-v2>
+<layerGeometryType>1</layerGeometryType></maplayer><maplayer type="vector" geometry="LineString" simplifyDrawingHints="1" autoRefreshEnabled="0" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" readOnly="0"><id>trail_terra_e_rural_b921ad4c4c5b</id><datasource>./SC_MotoTrail_Trilhas.gpkg|layername=trail_terra_e_rural</datasource><layername>Trail / Terra &amp; Rural (Fácil/Difícil)</layername><srs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=longlat +datum=WGS84 +no_defs</proj4><srsid>3452</srsid><srid>4326</srid><authid>EPSG:4326</authid><description>WGS 84</description><projectionacronym>longlat</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>true</geographicflag></spatialrefsys></srs><provider encoding="UTF-8">ogr</provider><extent><xmin>-52.615203</xmin><ymin>-29.197521</ymin><xmax>-48.845908</xmax><ymax>-26.029406</ymax></extent><renderer-v2 attr="dificuldade" enableorderby="0" forceraster="0" referencescale="-1" symbollevels="0" type="categorizedSymbol">
+    <categories>
+      <category render="true" symbol="0" value="Fácil" label="1 - Fácil (Terra Batida)" /><category render="true" symbol="1" value="Moderada" label="2 - Moderada (Big Trail)" /><category render="true" symbol="2" value="Difícil" label="3 - Difícil (Trail / Dual-Sport)" /><category render="true" symbol="3" value="Muito Difícil" label="4 - Muito Difícil (Enduro / Pedra)" />
+    </categories>
+    <symbols>
+      <symbol alpha="1" clip_to_extent="1" force_rhr="0" name="0" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="16,185,129,255" />
+              <Option name="line_style" type="QString" value="dash" />
+              <Option name="line_width" type="QString" value="0.95" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="1" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="245,158,11,255" />
+              <Option name="line_style" type="QString" value="dash" />
+              <Option name="line_width" type="QString" value="1.05" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="2" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="239,68,68,255" />
+              <Option name="line_style" type="QString" value="dash" />
+              <Option name="line_width" type="QString" value="1.15" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="3" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="124,58,237,255" />
+              <Option name="line_style" type="QString" value="dash" />
+              <Option name="line_width" type="QString" value="1.30" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol>
+    </symbols>
+  </renderer-v2>
+<layerGeometryType>1</layerGeometryType></maplayer><maplayer type="vector" geometry="LineString" simplifyDrawingHints="1" autoRefreshEnabled="0" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" readOnly="0"><id>offroad_tecnico_enduro_8c3fdc24f69d</id><datasource>./SC_MotoTrail_Trilhas.gpkg|layername=offroad_tecnico_enduro</datasource><layername>Off-Road Técnico / Enduro (Muito Difícil)</layername><srs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=longlat +datum=WGS84 +no_defs</proj4><srsid>3452</srsid><srid>4326</srid><authid>EPSG:4326</authid><description>WGS 84</description><projectionacronym>longlat</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>true</geographicflag></spatialrefsys></srs><provider encoding="UTF-8">ogr</provider><extent><xmin>-49.65716</xmin><ymin>-28.401829</ymin><xmax>-49.212915</xmax><ymax>-27.949045</ymax></extent><renderer-v2 attr="dificuldade" enableorderby="0" forceraster="0" referencescale="-1" symbollevels="0" type="categorizedSymbol">
+    <categories>
+      <category render="true" symbol="0" value="Fácil" label="1 - Fácil (Terra Batida)" /><category render="true" symbol="1" value="Moderada" label="2 - Moderada (Big Trail)" /><category render="true" symbol="2" value="Difícil" label="3 - Difícil (Trail / Dual-Sport)" /><category render="true" symbol="3" value="Muito Difícil" label="4 - Muito Difícil (Enduro / Pedra)" />
+    </categories>
+    <symbols>
+      <symbol alpha="1" clip_to_extent="1" force_rhr="0" name="0" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="16,185,129,255" />
+              <Option name="line_style" type="QString" value="dash" />
+              <Option name="line_width" type="QString" value="0.95" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="1" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="245,158,11,255" />
+              <Option name="line_style" type="QString" value="dash" />
+              <Option name="line_width" type="QString" value="1.05" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="2" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="239,68,68,255" />
+              <Option name="line_style" type="QString" value="dash" />
+              <Option name="line_width" type="QString" value="1.15" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="3" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="124,58,237,255" />
+              <Option name="line_style" type="QString" value="dash" />
+              <Option name="line_width" type="QString" value="1.30" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol>
+    </symbols>
+  </renderer-v2>
+<layerGeometryType>1</layerGeometryType></maplayer><maplayer type="vector" geometry="LineString" simplifyDrawingHints="1" autoRefreshEnabled="0" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" readOnly="0"><id>dificuldade_1_facil_e410bb1112ae</id><datasource>./SC_Rotas_Por_Dificuldade.gpkg|layername=dificuldade_1_facil</datasource><layername>Nível 1 - Fácil</layername><srs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=longlat +datum=WGS84 +no_defs</proj4><srsid>3452</srsid><srid>4326</srid><authid>EPSG:4326</authid><description>WGS 84</description><projectionacronym>longlat</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>true</geographicflag></spatialrefsys></srs><provider encoding="UTF-8">ogr</provider><extent><xmin>-53.6699972948378</xmin><ymin>-29.29604479142883</ymin><xmax>-48.62144</xmax><ymax>-25.97872729314956</ymax></extent><renderer-v2 attr="categoria_principal" enableorderby="0" forceraster="0" referencescale="-1" symbollevels="0" type="categorizedSymbol">
+    <categories>
+      <category render="true" symbol="0" value="Rodovia / Motociclismo" label="Rodovia / Motociclismo" /><category render="true" symbol="1" value="Trilha / Moto-Trail" label="Trilha / Moto-Trail" />
+    </categories>
+    <symbols>
+      <symbol alpha="1" clip_to_extent="1" force_rhr="0" name="0" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="14,165,233,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.05" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="1" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="249,115,22,255" />
+              <Option name="line_style" type="QString" value="dash" />
+              <Option name="line_width" type="QString" value="1.10" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol>
+    </symbols>
+  </renderer-v2>
+<layerGeometryType>1</layerGeometryType></maplayer><maplayer type="vector" geometry="LineString" simplifyDrawingHints="1" autoRefreshEnabled="0" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" readOnly="0"><id>dificuldade_2_moderada_793dbe3ab850</id><datasource>./SC_Rotas_Por_Dificuldade.gpkg|layername=dificuldade_2_moderada</datasource><layername>Nível 2 - Moderada</layername><srs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=longlat +datum=WGS84 +no_defs</proj4><srsid>3452</srsid><srid>4326</srid><authid>EPSG:4326</authid><description>WGS 84</description><projectionacronym>longlat</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>true</geographicflag></spatialrefsys></srs><provider encoding="UTF-8">ogr</provider><extent><xmin>-49.935125</xmin><ymin>-29.29601421304109</ymin><xmax>-48.45821</xmax><ymax>-25.98003071618743</ymax></extent><renderer-v2 attr="categoria_principal" enableorderby="0" forceraster="0" referencescale="-1" symbollevels="0" type="categorizedSymbol">
+    <categories>
+      <category render="true" symbol="0" value="Rodovia / Motociclismo" label="Rodovia / Motociclismo" /><category render="true" symbol="1" value="Trilha / Moto-Trail" label="Trilha / Moto-Trail" />
+    </categories>
+    <symbols>
+      <symbol alpha="1" clip_to_extent="1" force_rhr="0" name="0" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="14,165,233,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.05" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="1" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="249,115,22,255" />
+              <Option name="line_style" type="QString" value="dash" />
+              <Option name="line_width" type="QString" value="1.10" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol>
+    </symbols>
+  </renderer-v2>
+<layerGeometryType>1</layerGeometryType></maplayer><maplayer type="vector" geometry="LineString" simplifyDrawingHints="1" autoRefreshEnabled="0" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" readOnly="0"><id>dificuldade_3_dificil_b041bd7917c7</id><datasource>./SC_Rotas_Por_Dificuldade.gpkg|layername=dificuldade_3_dificil</datasource><layername>Nível 3 - Difícil</layername><srs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=longlat +datum=WGS84 +no_defs</proj4><srsid>3452</srsid><srid>4326</srid><authid>EPSG:4326</authid><description>WGS 84</description><projectionacronym>longlat</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>true</geographicflag></spatialrefsys></srs><provider encoding="UTF-8">ogr</provider><extent><xmin>-50.325804</xmin><ymin>-29.197521</ymin><xmax>-48.845908</xmax><ymax>-26.029406</ymax></extent><renderer-v2 attr="categoria_principal" enableorderby="0" forceraster="0" referencescale="-1" symbollevels="0" type="categorizedSymbol">
+    <categories>
+      <category render="true" symbol="0" value="Rodovia / Motociclismo" label="Rodovia / Motociclismo" /><category render="true" symbol="1" value="Trilha / Moto-Trail" label="Trilha / Moto-Trail" />
+    </categories>
+    <symbols>
+      <symbol alpha="1" clip_to_extent="1" force_rhr="0" name="0" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="14,165,233,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.05" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="1" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="249,115,22,255" />
+              <Option name="line_style" type="QString" value="dash" />
+              <Option name="line_width" type="QString" value="1.10" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol>
+    </symbols>
+  </renderer-v2>
+<layerGeometryType>1</layerGeometryType></maplayer><maplayer type="vector" geometry="LineString" simplifyDrawingHints="1" autoRefreshEnabled="0" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" readOnly="0"><id>dificuldade_4_muito_dificil_90e3de26c469</id><datasource>./SC_Rotas_Por_Dificuldade.gpkg|layername=dificuldade_4_muito_dificil</datasource><layername>Nível 4 - Muito Difícil</layername><srs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=longlat +datum=WGS84 +no_defs</proj4><srsid>3452</srsid><srid>4326</srid><authid>EPSG:4326</authid><description>WGS 84</description><projectionacronym>longlat</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>true</geographicflag></spatialrefsys></srs><provider encoding="UTF-8">ogr</provider><extent><xmin>-49.65716</xmin><ymin>-28.401829</ymin><xmax>-49.212915</xmax><ymax>-27.949045</ymax></extent><renderer-v2 attr="categoria_principal" enableorderby="0" forceraster="0" referencescale="-1" symbollevels="0" type="categorizedSymbol">
+    <categories>
+      <category render="true" symbol="0" value="Rodovia / Motociclismo" label="Rodovia / Motociclismo" /><category render="true" symbol="1" value="Trilha / Moto-Trail" label="Trilha / Moto-Trail" />
+    </categories>
+    <symbols>
+      <symbol alpha="1" clip_to_extent="1" force_rhr="0" name="0" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="14,165,233,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.05" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="1" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="249,115,22,255" />
+              <Option name="line_style" type="QString" value="dash" />
+              <Option name="line_width" type="QString" value="1.10" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol>
+    </symbols>
+  </renderer-v2>
+<layerGeometryType>1</layerGeometryType></maplayer><maplayer type="vector" geometry="Point" simplifyDrawingHints="1" autoRefreshEnabled="0" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" readOnly="0"><id>pontos_parada_e_apoio_bb9643739b57</id><datasource>./SC_Rotas_Moto_Completo.gpkg|layername=pontos_parada_e_apoio</datasource><layername>Todos os Pontos (SC)</layername><srs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=longlat +datum=WGS84 +no_defs</proj4><srsid>3452</srsid><srid>4326</srid><authid>EPSG:4326</authid><description>WGS 84</description><projectionacronym>longlat</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>true</geographicflag></spatialrefsys></srs><provider encoding="UTF-8">ogr</provider><extent><xmin>-53.647805</xmin><ymin>-29.102068</ymin><xmax>-48.4582115</xmax><ymax>-26.244478</ymax></extent><renderer-v2 attr="tipo_ponto" enableorderby="0" forceraster="0" referencescale="-1" symbollevels="0" type="categorizedSymbol">
+    <categories>
+      <category render="true" symbol="0" value="Mirante / Monumento Biker" label="Mirante / Monumento Biker" /><category render="true" symbol="1" value="Cachoeira / Ponto Turístico" label="Cachoeira / Ponto Turístico" /><category render="true" symbol="2" value="Travessia / Obstáculo Trail" label="Travessia / Obstáculo Trail" /><category render="true" symbol="3" value="Apoio / Abastecimento / Café" label="Apoio / Abastecimento / Café" /><category render="true" symbol="4" value="Parada de Viagem (Velok)" label="Parada de Viagem (Velok)" /><category render="true" symbol="5" value="Ponto de Interesse Trail" label="Ponto de Interesse Trail" />
+    </categories>
+    <symbols>
+      <symbol alpha="1" clip_to_extent="1" force_rhr="0" name="0" type="marker">
+          <layer class="SimpleMarker" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="color" type="QString" value="239,68,68,255" />
+              <Option name="outline_color" type="QString" value="255,255,255,255" />
+              <Option name="outline_width" type="QString" value="0.4" />
+              <Option name="size" type="QString" value="3.2" />
+              <Option name="size_unit" type="QString" value="MM" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="1" type="marker">
+          <layer class="SimpleMarker" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="color" type="QString" value="14,165,233,255" />
+              <Option name="outline_color" type="QString" value="255,255,255,255" />
+              <Option name="outline_width" type="QString" value="0.4" />
+              <Option name="size" type="QString" value="3.0" />
+              <Option name="size_unit" type="QString" value="MM" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="2" type="marker">
+          <layer class="SimpleMarker" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="color" type="QString" value="124,58,237,255" />
+              <Option name="outline_color" type="QString" value="255,255,255,255" />
+              <Option name="outline_width" type="QString" value="0.4" />
+              <Option name="size" type="QString" value="2.8" />
+              <Option name="size_unit" type="QString" value="MM" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="3" type="marker">
+          <layer class="SimpleMarker" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="color" type="QString" value="245,158,11,255" />
+              <Option name="outline_color" type="QString" value="255,255,255,255" />
+              <Option name="outline_width" type="QString" value="0.4" />
+              <Option name="size" type="QString" value="2.8" />
+              <Option name="size_unit" type="QString" value="MM" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="4" type="marker">
+          <layer class="SimpleMarker" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="color" type="QString" value="16,185,129,255" />
+              <Option name="outline_color" type="QString" value="255,255,255,255" />
+              <Option name="outline_width" type="QString" value="0.4" />
+              <Option name="size" type="QString" value="2.8" />
+              <Option name="size_unit" type="QString" value="MM" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="5" type="marker">
+          <layer class="SimpleMarker" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="color" type="QString" value="100,116,139,255" />
+              <Option name="outline_color" type="QString" value="255,255,255,255" />
+              <Option name="outline_width" type="QString" value="0.4" />
+              <Option name="size" type="QString" value="2.4" />
+              <Option name="size_unit" type="QString" value="MM" />
+            </Option>
+          </layer>
+        </symbol>
+    </symbols>
+  </renderer-v2>
+<layerGeometryType>0</layerGeometryType></maplayer><maplayer type="vector" geometry="LineString" simplifyDrawingHints="1" autoRefreshEnabled="0" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" readOnly="0"><id>rotas_rodovia_motociclismo_f9efa9ccbb40</id><datasource>./SC_Rotas_Moto_Completo.gpkg|layername=rotas_rodovia_motociclismo</datasource><layername>Todas as Rodovias SC</layername><srs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=longlat +datum=WGS84 +no_defs</proj4><srsid>3452</srsid><srid>4326</srid><authid>EPSG:4326</authid><description>WGS 84</description><projectionacronym>longlat</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>true</geographicflag></spatialrefsys></srs><provider encoding="UTF-8">ogr</provider><extent><xmin>-53.6699972948378</xmin><ymin>-29.29604479142883</ymin><xmax>-48.45821</xmax><ymax>-25.97872729314956</ymax></extent><renderer-v2 attr="dificuldade" enableorderby="0" forceraster="0" referencescale="-1" symbollevels="0" type="categorizedSymbol">
+    <categories>
+      <category render="true" symbol="0" value="Fácil" label="1 - Fácil (Asfalto/Terra Leve)" /><category render="true" symbol="1" value="Moderada" label="2 - Moderada" /><category render="true" symbol="2" value="Difícil" label="3 - Difícil" /><category render="true" symbol="3" value="Muito Difícil" label="4 - Muito Difícil (Técnica)" />
+    </categories>
+    <symbols>
+      <symbol alpha="1" clip_to_extent="1" force_rhr="0" name="0" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="16,185,129,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="0.95" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="1" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="245,158,11,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.05" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="2" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="239,68,68,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.15" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="3" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="124,58,237,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.25" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol>
+    </symbols>
+  </renderer-v2>
+<layerGeometryType>1</layerGeometryType></maplayer><maplayer type="vector" geometry="LineString" simplifyDrawingHints="1" autoRefreshEnabled="0" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" readOnly="0"><id>rotas_trilha_moto_trail_bae9427eaa75</id><datasource>./SC_Rotas_Moto_Completo.gpkg|layername=rotas_trilha_moto_trail</datasource><layername>Todas as Trilhas SC</layername><srs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=longlat +datum=WGS84 +no_defs</proj4><srsid>3452</srsid><srid>4326</srid><authid>EPSG:4326</authid><description>WGS 84</description><projectionacronym>longlat</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>true</geographicflag></spatialrefsys></srs><provider encoding="UTF-8">ogr</provider><extent><xmin>-52.615203</xmin><ymin>-29.197521</ymin><xmax>-48.744034</xmax><ymax>-26.029406</ymax></extent><renderer-v2 attr="dificuldade" enableorderby="0" forceraster="0" referencescale="-1" symbollevels="0" type="categorizedSymbol">
+    <categories>
+      <category render="true" symbol="0" value="Fácil" label="1 - Fácil (Terra Batida)" /><category render="true" symbol="1" value="Moderada" label="2 - Moderada (Big Trail)" /><category render="true" symbol="2" value="Difícil" label="3 - Difícil (Trail / Dual-Sport)" /><category render="true" symbol="3" value="Muito Difícil" label="4 - Muito Difícil (Enduro / Pedra)" />
+    </categories>
+    <symbols>
+      <symbol alpha="1" clip_to_extent="1" force_rhr="0" name="0" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="16,185,129,255" />
+              <Option name="line_style" type="QString" value="dash" />
+              <Option name="line_width" type="QString" value="0.95" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="1" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="245,158,11,255" />
+              <Option name="line_style" type="QString" value="dash" />
+              <Option name="line_width" type="QString" value="1.05" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="2" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="239,68,68,255" />
+              <Option name="line_style" type="QString" value="dash" />
+              <Option name="line_width" type="QString" value="1.15" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="3" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="124,58,237,255" />
+              <Option name="line_style" type="QString" value="dash" />
+              <Option name="line_width" type="QString" value="1.30" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol>
+    </symbols>
+  </renderer-v2>
+<layerGeometryType>1</layerGeometryType></maplayer><maplayer type="vector" geometry="LineString" simplifyDrawingHints="1" autoRefreshEnabled="0" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" readOnly="0"><id>rotas_velok_viagens_completas_a66a03b3fabe</id><datasource>./SC_Rotas_Moto_Completo.gpkg|layername=rotas_velok_viagens_completas</datasource><layername>Viagens Velok Completas (Fora de SC)</layername><srs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=longlat +datum=WGS84 +no_defs</proj4><srsid>3452</srsid><srid>4326</srid><authid>EPSG:4326</authid><description>WGS 84</description><projectionacronym>longlat</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>true</geographicflag></spatialrefsys></srs><provider encoding="UTF-8">ogr</provider><extent><xmin>-65.29903</xmin><ymin>-34.88747</ymin><xmax>-48.45821</xmax><ymax>-24.18378</ymax></extent><renderer-v2 attr="dificuldade" enableorderby="0" forceraster="0" referencescale="-1" symbollevels="0" type="categorizedSymbol">
+    <categories>
+      <category render="true" symbol="0" value="Fácil" label="1 - Fácil (Asfalto/Terra Leve)" /><category render="true" symbol="1" value="Moderada" label="2 - Moderada" /><category render="true" symbol="2" value="Difícil" label="3 - Difícil" /><category render="true" symbol="3" value="Muito Difícil" label="4 - Muito Difícil (Técnica)" />
+    </categories>
+    <symbols>
+      <symbol alpha="1" clip_to_extent="1" force_rhr="0" name="0" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="16,185,129,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="0.95" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="1" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="245,158,11,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.05" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="2" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="239,68,68,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.15" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol><symbol alpha="1" clip_to_extent="1" force_rhr="0" name="3" type="line">
+          <layer class="SimpleLine" enabled="1" locked="0" pass="0">
+            <Option type="Map">
+              <Option name="line_color" type="QString" value="124,58,237,255" />
+              <Option name="line_style" type="QString" value="solid" />
+              <Option name="line_width" type="QString" value="1.25" />
+              <Option name="line_width_unit" type="QString" value="MM" />
+              <Option name="capstyle" type="QString" value="round" />
+              <Option name="joinstyle" type="QString" value="round" />
+            </Option>
+          </layer>
+        </symbol>
+    </symbols>
+  </renderer-v2>
+<layerGeometryType>1</layerGeometryType></maplayer><maplayer type="vector" geometry="Polygon" simplifyDrawingHints="1" autoRefreshEnabled="0" hasScaleBasedVisibilityFlag="0" labelsEnabled="0" readOnly="0"><id>limite_santa_catarina_26f5ff6f9456</id><datasource>./SC_Rotas_Moto_Completo.gpkg|layername=limite_santa_catarina</datasource><layername>Limite Estadual (SC)</layername><srs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=longlat +datum=WGS84 +no_defs</proj4><srsid>3452</srsid><srid>4326</srid><authid>EPSG:4326</authid><description>WGS 84</description><projectionacronym>longlat</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>true</geographicflag></spatialrefsys></srs><provider encoding="UTF-8">ogr</provider><extent><xmin>-53.840837</xmin><ymin>-29.355365</ymin><xmax>-48.379872</xmax><ymax>-25.978517</ymax></extent><renderer-v2 enableorderby="0" forceraster="0" referencescale="-1" symbollevels="0" type="singleSymbol">
+    <symbols>
+      <symbol alpha="1" clip_to_extent="1" force_rhr="0" name="0" type="fill">
+        <layer class="SimpleFill" enabled="1" locked="0" pass="0">
+          <Option type="Map">
+            <Option name="color" type="QString" value="148,163,184,35" />
+            <Option name="outline_color" type="QString" value="71,85,105,220" />
+            <Option name="outline_width" type="QString" value="0.5" />
+            <Option name="outline_width_unit" type="QString" value="MM" />
+          </Option>
+        </layer>
+      </symbol>
+    </symbols>
+  </renderer-v2>
+<layerGeometryType>2</layerGeometryType></maplayer><maplayer type="raster" autoRefreshEnabled="0" hasScaleBasedVisibilityFlag="0"><id>OpenStreetMap_1d20ecf5bd</id><datasource>type=xyz&amp;url=https://tile.openstreetmap.org/%7Bz%7D/%7Bx%7D/%7By%7D.png&amp;zmax=19&amp;zmin=0</datasource><layername>OpenStreetMap (Mapa Base)</layername><srs><spatialrefsys nativeFormat="Wkt"><proj4>+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +wktext +no_defs</proj4><srsid>3857</srsid><srid>3857</srid><authid>EPSG:3857</authid><description>WGS 84 / Pseudo-Mercator</description><projectionacronym>merc</projectionacronym><ellipsoidacronym>EPSG:7030</ellipsoidacronym><geographicflag>false</geographicflag></spatialrefsys></srs><provider>wms</provider></maplayer></projectlayers><layer-tree-custom-order enabled="0"><item>pontos_parada_rodovia_90ad20fa0f28</item><item>rodovia_cenica_serra_78ff60e054ea</item><item>rodovia_litoranea_7a2356c71e89</item><item>rodovia_touring_regional_db375b43569b</item><item>rodovia_viagem_velok_sc_a826337c62ab</item><item>pontos_trilha_e_cachoeiras_9279d5256faa</item><item>bigtrail_adventure_moderada_6313a5ecb9cd</item><item>trail_terra_e_rural_b921ad4c4c5b</item><item>offroad_tecnico_enduro_8c3fdc24f69d</item><item>dificuldade_1_facil_e410bb1112ae</item><item>dificuldade_2_moderada_793dbe3ab850</item><item>dificuldade_3_dificil_b041bd7917c7</item><item>dificuldade_4_muito_dificil_90e3de26c469</item><item>pontos_parada_e_apoio_bb9643739b57</item><item>rotas_rodovia_motociclismo_f9efa9ccbb40</item><item>rotas_trilha_moto_trail_bae9427eaa75</item><item>rotas_velok_viagens_completas_a66a03b3fabe</item><item>limite_santa_catarina_26f5ff6f9456</item><item>OpenStreetMap_1d20ecf5bd</item></layer-tree-custom-order><properties><Paths><Absolute type="bool">false</Absolute></Paths></properties></qgis>
