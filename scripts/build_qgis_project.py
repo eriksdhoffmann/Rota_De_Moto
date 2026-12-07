@@ -164,31 +164,42 @@ def build_qgis_project():
     m_rod = read_gpkg_layers("SC_Motociclismo_Rodovias.gpkg")
     m_trl = read_gpkg_layers("SC_MotoTrail_Trilhas.gpkg")
     m_dif = read_gpkg_layers("SC_Rotas_Por_Dificuldade.gpkg")
+    m_emb = read_gpkg_layers("SC_Analise_Declividade_EMBRAPA.gpkg")
 
     groups_spec = [
         (
-            "1. Rodovias / Motociclismo (SC)",
+            "0. Análise de Declividade EMBRAPA (%)",
             True,
             [
-                ("Pontos de Parada (Rodovias)", m_rod["pontos_parada_rodovia"], True),
-                ("Serras Cênicas Pavimentadas", m_rod["rodovia_cenica_serra"], True),
-                ("Rodovia Litorânea", m_rod["rodovia_litoranea"], True),
-                ("Rodovia Touring Regional", m_rod["rodovia_touring_regional"], True),
-                ("Viagens Velok (Trecho SC)", m_rod["rodovia_viagem_velok_sc"], True),
+                ("Pontos de Interesse (Declividade EMBRAPA %)", m_emb["pontos_interesse_embrapa"], True),
+                ("Trilhas & Motocross por Declividade EMBRAPA (%)", m_emb["trechos_embrapa_trilhas"], True),
+                ("Serras & Rodovias por Declividade EMBRAPA (%)", m_emb["trechos_embrapa_serras_rodovias"], True),
+                ("Resumo Rotas com Métricas EMBRAPA", m_emb["resumo_rotas_embrapa"], False),
+            ],
+        ),
+        (
+            "1. Rodovias / Motociclismo (SC)",
+            False,
+            [
+                ("Pontos de Parada (Rodovias)", m_rod["pontos_parada_rodovia"], False),
+                ("Serras Cênicas Pavimentadas", m_rod["rodovia_cenica_serra"], False),
+                ("Rodovia Litorânea", m_rod["rodovia_litoranea"], False),
+                ("Rodovia Touring Regional", m_rod["rodovia_touring_regional"], False),
+                ("Viagens Velok (Trecho SC)", m_rod["rodovia_viagem_velok_sc"], False),
             ],
         ),
         (
             "2. Trilhas / Moto-Trail (SC)",
-            True,
+            False,
             [
-                ("Pontos & Cachoeiras (Trilhas)", m_trl["pontos_trilha_e_cachoeiras"], True),
-                ("Big Trail / Adventure (Moderada)", m_trl["bigtrail_adventure_moderada"], True),
-                ("Trail / Terra & Rural (Fácil/Difícil)", m_trl["trail_terra_e_rural"], True),
-                ("Off-Road Técnico / Enduro (Muito Difícil)", m_trl["offroad_tecnico_enduro"], True),
+                ("Pontos & Cachoeiras (Trilhas)", m_trl["pontos_trilha_e_cachoeiras"], False),
+                ("Big Trail / Adventure (Moderada)", m_trl["bigtrail_adventure_moderada"], False),
+                ("Trail / Terra & Rural (Fácil/Difícil)", m_trl["trail_terra_e_rural"], False),
+                ("Off-Road Técnico / Enduro (Muito Difícil)", m_trl["offroad_tecnico_enduro"], False),
             ],
         ),
         (
-            "3. Classificação por Dificuldade",
+            "3. Classificação por Dificuldade (EMBRAPA)",
             False,
             [
                 ("Nível 1 - Fácil", m_dif["dificuldade_1_facil"], False),
@@ -281,6 +292,7 @@ def build_qgis_project():
         for fn in [
             "SC_Rotas_de_Moto.qgz",
             "SC_Rotas_de_Moto.qgs",
+            "SC_Analise_Declividade_EMBRAPA.gpkg",
             "SC_Rotas_Moto_Completo.gpkg",
             "SC_Motociclismo_Rodovias.gpkg",
             "SC_MotoTrail_Trilhas.gpkg",
