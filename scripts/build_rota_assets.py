@@ -470,64 +470,118 @@ class TerrainSampler:
         return best_z if best_z is not None else 0.12
 
 
-def densify_xy_and_sample(coords_lonlat, sampler, max_step=0.0007):
-    pts_xy = [lonlat_to_local_xy(lon, lat) for lon, lat in coords_lonlat]
-    dense = []
-    for i in range(len(pts_xy) - 1):
-        x0, y0 = pts_xy[i]
-        x1, y1 = pts_xy[i + 1]
-        dist = math.hypot(x1 - x0, y1 - y0)
-        steps = max(1, int(math.ceil(dist / max_step)))
-        for s in range(steps):
-            t = s / steps
-            lx = x0 + (x1 - x0) * t
-            ly = y0 + (y1 - y0) * t
-            if not dense or math.hypot(lx - dense[-1][0], ly - dense[-1][1]) > 1e-5:
-                lz = sampler.sample_z(lx, ly)
-                dense.append((lx, ly, lz))
-    lx, ly = pts_xy[-1]
-    lz = sampler.sample_z(lx, ly)
-    dense.append((lx, ly, lz))
-    return dense
+def smooth_and_resample_xy(coords_lonlat, sampler, step=0.00085, chaikin_iters=3, lift=0.0014):
+    raw_xy = [lonlat_to_local_xy(lon, lat) for lon, lat in coords_lonlat]
+
+    # 1. Remove micro-vertices muito próximos para evitar dobras no traçado
+    pts = [raw_xy[0]]
+    for p in raw_xy[1:-1]:
+        if math.hypot(p[0] - pts[-1][0], p[1] - pts[-1][1]) >= 0.00028:
+            pts.append(p)
+    pts.append(raw_xy[-1])
+
+    # 2. Suavização de Chaikin (mantendo início e fim fixos) para curvas delicadas na serra
+    for _ in range(chaikin_iters):
+        if len(pts) < 3:
+            break
+        nxt = [pts[0]]
+        for i in range(len(pts) - 1):
+            p0, p1 = pts[i], pts[i + 1]
+            nxt.append((0.75 * p0[0] + 0.25 * p1[0], 0.75 * p0[1] + 0.25 * p1[1]))
+            nxt.append((0.25 * p0[0] + 0.75 * p1[0], 0.25 * p0[1] + 0.75 * p1[1]))
+        nxt.append(pts[-1])
+        pts = nxt
+
+    # 3. Reamostragem uniforme por comprimento de arco
+    cum = [0.0]
+    for i in range(len(pts) - 1):
+        cum.append(cum[-1] + math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]))
+    total_len = cum[-1]
+    n_samples = max(2, int(math.ceil(total_len / step)) + 1)
+    uniform_xy = []
+    seg = 0
+    for k in range(n_samples):
+        target = total_len * k / (n_samples - 1)
+        while seg < len(cum) - 2 and cum[seg + 1] < target:
+            seg += 1
+        d = cum[seg + 1] - cum[seg]
+        t = (target - cum[seg]) / d if d > 1e-12 else 0.0
+        lx = pts[seg][0] + (pts[seg + 1][0] - pts[seg][0]) * t
+        ly = pts[seg][1] + (pts[seg + 1][1] - pts[seg][1]) * t
+        uniform_xy.append((lx, ly))
+
+    # 4. Amostragem de elevação suave (envelope superior + média gaussiana)
+    z_raw = [sampler.sample_z(x, y) for x, y in uniform_xy]
+    n = len(z_raw)
+    z_env = []
+    for i in range(n):
+        lo = max(0, i - 2)
+        hi = min(n, i + 3)
+        z_env.append(max(z_raw[lo:hi]))
+
+    z_smooth = []
+    win = 6
+    for i in range(n):
+        acc = 0.0
+        wsum = 0.0
+        for j in range(max(0, i - win), min(n, i + win + 1)):
+            w = math.exp(-0.5 * ((j - i) / 2.6) ** 2)
+            acc += z_env[j] * w
+            wsum += w
+        z_smooth.append(max(z_raw[i], acc / wsum) + lift)
+
+    return [(uniform_xy[i][0], uniform_xy[i][1], z_smooth[i]) for i in range(n)]
 
 
-def build_ribbon_geometry(dense_pts, sampler, half_width, lift):
+def build_tube_geometry(dense_pts, radius=0.00068, sides=8):
     positions = []
     normals = []
     indices = []
     n = len(dense_pts)
+
+    def norm3(vx, vy, vz):
+        l = math.sqrt(vx * vx + vy * vy + vz * vz) or 1.0
+        return vx / l, vy / l, vz / l
+
     for i in range(n):
         x, y, z = dense_pts[i]
         if i == 0:
-            dx = dense_pts[1][0] - x
-            dy = dense_pts[1][1] - y
+            tx, ty, tz = norm3(dense_pts[1][0] - x, dense_pts[1][1] - y, dense_pts[1][2] - z)
         elif i == n - 1:
-            dx = x - dense_pts[n - 2][0]
-            dy = y - dense_pts[n - 2][1]
+            tx, ty, tz = norm3(x - dense_pts[n - 2][0], y - dense_pts[n - 2][1], z - dense_pts[n - 2][2])
         else:
-            dx = dense_pts[i + 1][0] - dense_pts[i - 1][0]
-            dy = dense_pts[i + 1][1] - dense_pts[i - 1][1]
-        length = math.hypot(dx, dy) or 1.0
-        nx, ny = -dy / length, dx / length
-        lx0, ly0 = x - nx * half_width, y - ny * half_width
-        lx1, ly1 = x + nx * half_width, y + ny * half_width
-        z_max = max(z, sampler.sample_z(lx0, ly0), sampler.sample_z(lx1, ly1))
-        lz = z_max + lift
-        positions.append((lx0, ly0, lz))
-        positions.append((lx1, ly1, lz))
-        normals.append((0.0, 0.0, 1.0))
-        normals.append((0.0, 0.0, 1.0))
+            tx, ty, tz = norm3(
+                dense_pts[i + 1][0] - dense_pts[i - 1][0],
+                dense_pts[i + 1][1] - dense_pts[i - 1][1],
+                dense_pts[i + 1][2] - dense_pts[i - 1][2],
+            )
+        # Vetor lateral horizontal (perpendicular à tangente e ao eixo Z)
+        nx, ny, nz = norm3(-ty, tx, 0.0)
+        # Binormal (para cima no plano da seção)
+        bx = ty * nz - tz * ny
+        by = tz * nx - tx * nz
+        bz = tx * ny - ty * nx
+        bx, by, bz = norm3(bx, by, bz)
+
+        for s in range(sides):
+            ang = 2.0 * math.pi * s / sides
+            ca, sa = math.cos(ang), math.sin(ang)
+            rx = nx * ca + bx * sa
+            ry = ny * ca + by * sa
+            rz = nz * ca + bz * sa
+            positions.append((x + rx * radius, y + ry * radius, z + rz * radius))
+            normals.append((rx, ry, rz))
 
     for i in range(n - 1):
-        a = i * 2
-        b = a + 1
-        c = a + 2
-        d = a + 3
-        indices.extend([a, b, c, b, d, c])
+        b0 = i * sides
+        b1 = (i + 1) * sides
+        for s in range(sides):
+            ns = (s + 1) % sides
+            indices.extend([b0 + s, b1 + s, b0 + ns, b1 + s, b1 + ns, b0 + ns])
     return positions, normals, indices
 
 
-def build_pin_geometry(base_radius=0.0030, stem_radius=0.0009, stem_height=0.012, head_radius=0.0046, segs=16):
+def build_pin_geometry(base_radius=0.0022, stem_radius=0.00065, stem_height=0.0095, head_radius=0.0032, segs=16):
     # Parte A (branca): anel base + haste vertical
     w_pos, w_nrm, w_idx = [], [], []
 
@@ -649,9 +703,8 @@ def augment_glb(waypoints, leg_defs):
         c = leg["coords"]
         full_coords.extend(c if i == 0 else c[1:])
 
-    dense_pts = densify_xy_and_sample(full_coords, sampler, max_step=0.0005)
-    casing_geom = build_ribbon_geometry(dense_pts, sampler, half_width=0.0024, lift=0.00125)
-    core_geom = build_ribbon_geometry(dense_pts, sampler, half_width=0.0016, lift=0.00165)
+    dense_pts = smooth_and_resample_xy(full_coords, sampler, step=0.00085, chaikin_iters=3, lift=0.0014)
+    road_geom = build_tube_geometry(dense_pts, radius=0.00068, sides=8)
 
     # Buffer binário estendido (mantém orig_bin intacto no início)
     bin_buf = bytearray(orig_bin)
@@ -727,14 +780,12 @@ def augment_glb(waypoints, leg_defs):
         "pbrMetallicRoughness": {"baseColorFactor": [0.97, 0.98, 0.99, 1.0], "metallicFactor": 0.1, "roughnessFactor": 0.35},
     })
 
-    # Mesh 1: Rota_Serra_Corvo_Branco (borda escura + faixa laranja)
-    c_p, c_n, c_i = append_geometry(*casing_geom)
-    r_p, r_n, r_i = append_geometry(*core_geom)
+    # Mesh 1: Rota_Serra_Corvo_Branco (tubo contínuo e delicado sobre o traçado SHP)
+    r_p, r_n, r_i = append_geometry(*road_geom)
     road_mesh_idx = len(gltf["meshes"])
     gltf["meshes"].append({
         "name": "Rota_Serra_Corvo_Branco",
         "primitives": [
-            {"attributes": {"POSITION": c_p, "NORMAL": c_n}, "indices": c_i, "mode": 4, "material": mat_casing},
             {"attributes": {"POSITION": r_p, "NORMAL": r_n}, "indices": r_i, "mode": 4, "material": mat_orange},
         ],
     })
